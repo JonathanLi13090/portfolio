@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I built a hand-operated arm at UCLA’s TAMS Lab and used ROS 2 to make an AgileX Piper follow its movements.">
+  <meta name="theme-color" content="#f5f5fb">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <title>GELLO teleoperation arm — Jonathan Li</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="sidebar">
+    <a class="brand" href="index.html">Jonathan Li</a>
+    <button type="button" class="menu-toggle enhanced" aria-label="Navigation menu" aria-expanded="false" aria-controls="nav"><svg class="icon i-menu" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" /></svg><svg class="icon i-x" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button>
+    <nav id="nav" aria-label="Main">
+      <a href="index.html"><svg class="icon i-house" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>Home</a>
+      <a href="projects.html" aria-current="page"><svg class="icon i-folder-open" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></svg>Projects</a>
+      <a href="gallery.html"><svg class="icon i-images" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 22H4a2 2 0 0 1-2-2V6" />
+  <path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18" />
+  <circle cx="12" cy="8" r="2" />
+  <rect width="16" height="16" x="6" y="2" rx="2" /></svg>Gallery</a>
+      <a href="contact.html"><svg class="icon i-mail" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" />
+  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>Contact</a>
+      <a class="nav-resume" href="jonathan-li-resume.pdf" target="_blank" rel="noopener" aria-label="Résumé, PDF in a new tab"><svg class="icon i-file-text" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></svg>Résumé <svg class="icon i-arrow-up-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a>
+    </nav>
+    <div class="side-end">
+      <div class="social"><a href="mailto:jonathanli2794@gmail.com" aria-label="Email Jonathan" title="Email Jonathan"><svg class="icon i-mail" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" />
+  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg></a>
+      <a href="https://github.com/JonathanLi13090" aria-label="Jonathan on GitHub" title="GitHub"><svg class="icon i-github" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+  <path d="M9 18c-4.51 2-5-2-7-2" /></svg></a>
+      <a href="https://www.linkedin.com/in/jonathan-li-227b2a367/" aria-label="Jonathan on LinkedIn" title="LinkedIn"><svg class="icon i-linkedin" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+  <rect width="4" height="12" x="2" y="9" />
+  <circle cx="4" cy="4" r="2" /></svg></a></div>
+      <span>© 2026 Jonathan Li</span>
+    </div>
+  </header>
+  <div class="content">
+    <main id="main" tabindex="-1" class="detail">
+      
+    <a class="back" href="projects.html"><svg class="icon i-arrow-left" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></svg> All projects</a>
+    <article>
+      <header class="article-header"><p class="eyebrow">UCLA TAMS Lab</p>
+        <h1>GELLO teleoperation arm</h1>
+        <div class="meta"><span>Undergraduate research assistant</span><span>Jan 2026 – Present</span></div>
+        <p class="lede">At UCLA’s TAMS Lab, I built a hand-operated arm that lets an operator guide an AgileX Piper robot. I worked on the joints, the controls and the way we record each demonstration.</p>
+      </header>
+      
+      <section class="article-section illustrated">
+      <div class="prose">
+      <h2>Reducing deflection at the joints</h2><p>I designed and fabricated a version of the GELLO leader arm with ball bearings at every joint. The goal was to reduce deflection during both single-arm and two-arm demonstrations.</p>
+<p>I compared the stock and modified arms by measuring end-effector position error, repeatability and joint hysteresis. I also tested how operators performed on the same tasks with each design.</p></div>
+      <a class="zoom" href="assets/images/gello-arm.png" data-zoom data-kind="photo" data-caption="GELLO · Leader arm" data-project="tams" data-group="GELLO teleoperation arm" aria-label="Enlarge GELLO · Leader arm">
+    <span class="media"><img class="pic fit gello-arm" src="assets/images/gello-arm.png" alt="Articulated leader arm with a hand grip and orange joint housings" loading="eager" decoding="async">
+      <span class="overlay" aria-hidden="true"><svg class="icon i-expand" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-6-6m6 6v-4.8m0 4.8h-4.8" />
+  <path d="M3 16.2V21m0 0h4.8M3 21l6-6" />
+  <path d="M21 7.8V3m0 0h-4.8M21 3l-6 6" />
+  <path d="M3 7.8V3m0 0h4.8M3 3l6 6" /></svg></span>
+    </span></a>
+    </section>
+<section class="article-section">
+      <div class="prose">
+      <h2>From joint angles to recorded motion</h2><p>I mapped the leader’s joint angles to Piper commands in ROS 2. After comparing the Piper’s joint control modes, I implemented move_js to reduce the delay between a hand movement and the robot’s response.</p>
+<p>The wrist camera, external camera and joint sensors all ran at different rates. I synchronized the three streams so a recorded movement could be reviewed alongside both camera views.</p></div>
+      
+    </section>
+      <section class="article-section">
+    <div class="section-head"><h2>Gallery</h2><a class="text-link" href="gallery.html#tams">View full gallery <svg class="icon i-arrow-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></a></div>
+    <div class="cards"><a class="zoom" href="assets/videos/gello-motion.mp4" data-zoom data-kind="video" data-caption="GELLO · Range of motion in CAD" data-project="tams" data-group="GELLO teleoperation arm" aria-label="Play GELLO · Range of motion in CAD, 0:20">
+    <span class="media"><img class="pic gello-motion" src="assets/videos/gello-motion.jpg" alt="GELLO · Range of motion in CAD" loading="lazy" decoding="async">
+       <span class="play-time" aria-hidden="true">0:20</span>
+      <span class="overlay" aria-hidden="true"><span class="gallery-caption">GELLO · Range of motion in CAD</span><svg class="icon i-expand" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-6-6m6 6v-4.8m0 4.8h-4.8" />
+  <path d="M3 16.2V21m0 0h4.8M3 21l6-6" />
+  <path d="M21 7.8V3m0 0h-4.8M21 3l-6 6" />
+  <path d="M3 7.8V3m0 0h4.8M3 3l6 6" /></svg></span>
+    </span></a><a class="zoom" href="assets/images/gello-pair.png" data-zoom data-kind="photo" data-caption="GELLO · Bimanual setup" data-project="tams" data-group="GELLO teleoperation arm" aria-label="Enlarge GELLO · Bimanual setup">
+    <span class="media"><img class="pic fit gello-pair" src="assets/images/gello-pair.png" alt="Two articulated leader arms mounted on a shared base" loading="lazy" decoding="async">
+      <span class="overlay" aria-hidden="true"><span class="gallery-caption">GELLO · Bimanual setup</span><svg class="icon i-expand" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-6-6m6 6v-4.8m0 4.8h-4.8" />
+  <path d="M3 16.2V21m0 0h4.8M3 21l6-6" />
+  <path d="M21 7.8V3m0 0h-4.8M21 3l-6 6" />
+  <path d="M3 7.8V3m0 0h4.8M3 3l6 6" /></svg></span>
+    </span></a><a class="zoom" href="assets/images/gello-wrist.png" data-zoom data-kind="photo" data-caption="GELLO · Wrist joint" data-project="tams" data-group="GELLO teleoperation arm" aria-label="Enlarge GELLO · Wrist joint">
+    <span class="media"><img class="pic framed gello-wrist" src="assets/images/gello-wrist.png" alt="Nested wrist pivots and mounting flange at the hand grip" loading="lazy" decoding="async">
+      <span class="overlay" aria-hidden="true"><span class="gallery-caption">GELLO · Wrist joint</span><svg class="icon i-expand" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-6-6m6 6v-4.8m0 4.8h-4.8" />
+  <path d="M3 16.2V21m0 0h4.8M3 21l6-6" />
+  <path d="M21 7.8V3m0 0h-4.8M21 3l-6 6" />
+  <path d="M3 7.8V3m0 0h4.8M3 3l6 6" /></svg></span>
+    </span></a></div>
+  </section>
+      
+    </article>
+    <a class="back" href="projects.html"><svg class="icon i-arrow-left" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></svg> All projects</a>
+    </main>
+    <footer><span>© 2026 Jonathan Li</span><a href="#main">Back to top <svg class="icon i-arrow-up" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" /></svg></a></footer>
+  </div>
+  <dialog class="lightbox" aria-label="Gallery viewer">
+    <div class="viewer-top"><span class="position"></span><button type="button" data-close aria-label="Close viewer" autofocus><svg class="icon i-x" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button></div>
+    <div class="viewer-stage">
+      <img class="viewer-image" alt="" hidden>
+      <video class="viewer-video" controls playsinline preload="none" hidden></video>
+    </div>
+    <div class="viewer-bottom"><button type="button" data-prev aria-label="Previous item"><svg class="icon i-chevron-left" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg></button>
+    <div aria-live="polite"><span class="viewer-title"></span><a class="viewer-link"></a></div>
+    <button type="button" data-next aria-label="Next item"><svg class="icon i-chevron-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></button></div>
+  </dialog>
+</body>
+</html>
